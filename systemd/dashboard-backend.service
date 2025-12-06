@@ -1,0 +1,25 @@
+[Unit]
+Description=Dashboard Power BI Backend Service
+After=network.target
+
+[Service]
+Type=notify
+User=www-data
+Group=www-data
+WorkingDirectory=/chemin/vers/votre/projet/backend
+Environment="PATH=/chemin/vers/votre/venv/bin"
+Environment="FLASK_ENV=production"
+EnvironmentFile=/chemin/vers/votre/projet/backend/.env
+ExecStart=/chemin/vers/votre/venv/bin/gunicorn \
+    --workers 4 \
+    --bind 127.0.0.1:5000 \
+    --timeout 120 \
+    --access-logfile - \
+    --error-logfile - \
+    wsgi:app
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+
